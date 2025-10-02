@@ -12,7 +12,23 @@ const fibonacci = (function () {
     return resultArray;
   };
 
-  return { fibs };
+  const fibsRec = (
+    number,
+    firstNumber = 0,
+    secondNumber = 1,
+    resultArray = [firstNumber, secondNumber]
+  ) => {
+    if (resultArray.length === number) {
+      return resultArray;
+    }
+    const result = firstNumber + secondNumber;
+    resultArray.push(result);
+    firstNumber = secondNumber;
+    secondNumber = result;
+    return fibsRec(number, firstNumber, secondNumber, resultArray);
+  };
+
+  return { fibs, fibsRec };
 })();
 
 export default fibonacci;
