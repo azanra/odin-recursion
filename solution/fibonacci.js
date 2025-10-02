@@ -2,12 +2,18 @@ const fibonacci = (function () {
   const fibs = (number) => {
     let firstNumber = 0;
     let secondNumber = 1;
-    const resultArray = [firstNumber, secondNumber];
+    const resultArray = [];
     for (let i = resultArray.length; i < number; i++) {
-      const result = firstNumber + secondNumber;
-      resultArray.push(result);
-      firstNumber = secondNumber;
-      secondNumber = result;
+      if (i === 0) {
+        resultArray.push(firstNumber);
+      } else if (i === 1) {
+        resultArray.push(secondNumber);
+      } else {
+        const result = firstNumber + secondNumber;
+        resultArray.push(result);
+        firstNumber = secondNumber;
+        secondNumber = result;
+      }
     }
     return resultArray;
   };
@@ -16,16 +22,23 @@ const fibonacci = (function () {
     number,
     firstNumber = 0,
     secondNumber = 1,
-    resultArray = [firstNumber, secondNumber]
+    resultArray = []
   ) => {
     if (resultArray.length === number) {
       return resultArray;
+    } else if (resultArray.length === 0) {
+      resultArray.push(firstNumber);
+      return fibsRec(number, firstNumber, secondNumber, resultArray);
+    } else if (resultArray.length === 1) {
+      resultArray.push(secondNumber);
+      return fibsRec(number, firstNumber, secondNumber, resultArray);
+    } else {
+      const result = firstNumber + secondNumber;
+      resultArray.push(result);
+      firstNumber = secondNumber;
+      secondNumber = result;
+      return fibsRec(number, firstNumber, secondNumber, resultArray);
     }
-    const result = firstNumber + secondNumber;
-    resultArray.push(result);
-    firstNumber = secondNumber;
-    secondNumber = result;
-    return fibsRec(number, firstNumber, secondNumber, resultArray);
   };
 
   return { fibs, fibsRec };
