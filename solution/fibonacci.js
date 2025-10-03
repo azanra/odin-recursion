@@ -41,7 +41,15 @@ const fibonacci = (function () {
     }
   };
 
-  return { fibs, fibsRec };
+  const fibsSolution = (amount) => {
+    if (amount === 0) return [0];
+    if (amount === 1) return [0, 1];
+    const arr = fibsSolution(amount - 1);
+    const result = [...arr, arr[amount - 1] + arr[amount - 2]];
+    return result;
+  };
+
+  return { fibs, fibsRec, fibsSolution };
 })();
 
 export default fibonacci;
