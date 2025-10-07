@@ -6,8 +6,8 @@ const mergeSort = (function () {
     const sortedList = [];
 
     while (
-      firstListIndex <= firstList.length &&
-      secondListIndex <= secondList.length
+      firstListIndex < firstList.length &&
+      secondListIndex < secondList.length
     ) {
       if (firstList[firstListIndex] < secondList[secondListIndex]) {
         sortedList[sortedListIndex++] = firstList[firstListIndex++];
@@ -16,10 +16,14 @@ const mergeSort = (function () {
       }
     }
 
-    for (firstListIndex; firstListIndex <= firstList.length; firstListIndex++) {
+    for (firstListIndex; firstListIndex < firstList.length; firstListIndex++) {
       sortedList[sortedListIndex++] = firstList[firstListIndex];
     }
-    for (secondListIndex; secondList <= secondList.length; secondListIndex++) {
+    for (
+      secondListIndex;
+      secondListIndex < secondList.length;
+      secondListIndex++
+    ) {
       sortedList[sortedListIndex++] = secondList[secondListIndex];
     }
 
