@@ -30,7 +30,20 @@ const mergeSort = (function () {
     return sortedList;
   };
 
-  return { merge };
+  const sort = (unsortedArray) => {
+    if (unsortedArray.length < 2) return unsortedArray;
+
+    const middle = Math.floor(unsortedArray.length / 2);
+    const left = unsortedArray.slice(0, middle);
+    const right = unsortedArray.slice(middle, unsortedArray.length);
+
+    const sortedLeft = sort(left);
+    const sortedRight = sort(right);
+    const sortedArray = merge(sortedLeft, sortedRight);
+    return sortedArray;
+  };
+
+  return { merge, sort };
 })();
 
 export default mergeSort;
