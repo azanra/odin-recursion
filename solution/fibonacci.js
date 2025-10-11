@@ -24,6 +24,7 @@ const fibonacci = (function () {
     secondNumber = 1,
     resultArray = []
   ) => {
+    console.log("This was printed recursively by my answer");
     if (resultArray.length === number) {
       return resultArray;
     } else if (resultArray.length === 0) {
@@ -42,6 +43,7 @@ const fibonacci = (function () {
   };
 
   const fibsSolution = (amount) => {
+    console.log("This was printed recursively");
     if (amount === 0) return [0];
     if (amount === 1) return [0, 1];
     const arr = fibsSolution(amount - 1);
